@@ -1,12 +1,84 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import RoseAtmosphere from "@/components/atmosphere/RoseAtmosphere";
 import PageTransition from "@/components/PageTransition";
 import MusicPlayer from "@/components/MusicPlayer";
 
 export const metadata: Metadata = {
-  title: "Still You",
-  description: "A story of us.",
+  metadataBase: new URL("https://still-you.ankubuilds.com"),
+
+  title: {
+    default: "Still You — A Story of Us",
+    template: "%s | Still You",
+  },
+
+  description:
+    "A little story about us — ten years of memories, moments, distance, and a love that still feels like home.",
+
+  applicationName: "Still You",
+
+  authors: [
+    {
+      name: "AnkuBuilds",
+      url: "https://ankubuilds.com",
+    },
+  ],
+
+  creator: "AnkuBuilds",
+  publisher: "AnkuBuilds",
+
+  keywords: [
+    "Still You",
+    "10 years of us",
+    "love story",
+    "anniversary",
+    "interactive love story",
+    "romantic website",
+  ],
+
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
+
+  openGraph: {
+    title: "Still You — A Story of Us",
+    description:
+      "Ten years of memories. So many versions of us. And somehow... still you.",
+    url: "https://still-you.ankubuilds.com",
+    siteName: "Still You",
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Still You — A Story of Us",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Still You — A Story of Us",
+    description:
+      "Ten years of memories. So many versions of us. And somehow... still you.",
+    images: ["/og-image.png"],
+  },
+
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+      "max-video-preview": -1,
+      "max-image-preview": "none",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -16,17 +88,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="relative min-h-screen overflow-x-hidden bg-[#12070d]">
-        {/* Global romantic atmosphere */}
-        <RoseAtmosphere />
+      <body>
+        <PageTransition>
+          {children}
+        </PageTransition>
 
-        {/* Every page/chapter appears above it */}
-        <div className="relative z-10">
-          <PageTransition>
-    {children}
-  </PageTransition>
-  <MusicPlayer />
-        </div>
+        <MusicPlayer />
       </body>
     </html>
   );
