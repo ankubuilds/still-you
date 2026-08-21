@@ -104,9 +104,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         {/* Global moving atmosphere */}
-        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-          <RoseAtmosphere />
-        </div>
+        <RoseAtmosphere />
 
         {/* Page content */}
         <div className="relative z-10">
