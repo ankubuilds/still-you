@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import PageTransition from "@/components/PageTransition";
 import MusicPlayer from "@/components/MusicPlayer";
+import RoseAtmosphere from "@/components/atmosphere/RoseAtmosphere";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://still-you.ankubuilds.com"),
@@ -87,8 +88,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
+         {/* Global moving atmosphere */}
+        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+          <RoseAtmosphere />
+        </div>
         <PageTransition>
           {children}
         </PageTransition>
