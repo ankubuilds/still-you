@@ -362,7 +362,7 @@ export default function Chapter10() {
             whileTap={{
               scale: 0.97,
             }}
-            className="group mt-12 flex items-center gap-3 rounded-full border border-[#d97891]/40 bg-[#4a1228]/25 px-7 py-3 text-sm font-light tracking-wide text-[#fff4f1] backdrop-blur-md transition-all duration-500 hover:border-[#d97891]/70 hover:bg-[#4a1228]/45"
+            className="group mt-12 flex items-center cursor-pointer gap-3 rounded-full border border-[#d97891]/40 bg-[#4a1228]/25 px-7 py-3 text-sm font-light tracking-wide text-[#fff4f1] backdrop-blur-md transition-all duration-500 hover:border-[#d97891]/70 hover:bg-[#4a1228]/45"
           >
             <span>Open the next chapter</span>
 

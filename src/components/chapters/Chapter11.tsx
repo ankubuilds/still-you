@@ -380,7 +380,7 @@ export default function Chapter11() {
                         scale: 0.97,
                       }}
                       onClick={() => setNeedsMoment(true)}
-                      className="rounded-full border border-[#d97891]/15 bg-transparent px-6 py-3 text-sm text-[#cda9b3] transition-all duration-500 hover:border-[#d97891]/35 hover:text-[#f4dce2]"
+                      className="rounded-full border cursor-pointer border-[#d97891]/15 bg-transparent px-6 py-3 text-sm text-[#cda9b3] transition-all duration-500 hover:border-[#d97891]/35 hover:text-[#f4dce2]"
                     >
                       I need a moment
                     </motion.button>

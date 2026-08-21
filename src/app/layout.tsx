@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
 import PageTransition from "@/components/PageTransition";
 import MusicPlayer from "@/components/MusicPlayer";
 import RoseAtmosphere from "@/components/atmosphere/RoseAtmosphere";
@@ -16,6 +17,12 @@ export const metadata: Metadata = {
     "A little story about us — ten years of memories, moments, distance, and a love that still feels like home.",
 
   applicationName: "Still You",
+
+  appleWebApp: {
+    capable: true,
+    title: "Still You",
+    statusBarStyle: "black-translucent",
+  },
 
   authors: [
     {
@@ -71,6 +78,7 @@ export const metadata: Metadata = {
     index: false,
     follow: false,
     nocache: true,
+
     googleBot: {
       index: false,
       follow: false,
@@ -82,6 +90,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#170911",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -90,14 +103,19 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-         {/* Global moving atmosphere */}
+        {/* Global moving atmosphere */}
         <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
           <RoseAtmosphere />
         </div>
-        <PageTransition>
-          {children}
-        </PageTransition>
 
+        {/* Page content */}
+        <div className="relative z-10">
+          <PageTransition>
+            {children}
+          </PageTransition>
+        </div>
+
+        {/* Global music player */}
         <MusicPlayer />
       </body>
     </html>

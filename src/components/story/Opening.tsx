@@ -149,7 +149,7 @@ export default function Opening() {
             whileTap={{
               scale: 0.97,
             }}
-            className="group mt-14 flex items-center gap-3 rounded-full border border-[#d97891]/30 bg-[#4a1228]/20 px-6 py-3 text-sm font-light tracking-wide text-[#fff4f1] backdrop-blur-md transition-all duration-500 hover:border-[#d97891]/60 hover:bg-[#4a1228]/40"
+            className="group mt-14 cursor-pointer flex items-center gap-3 rounded-full border border-[#d97891]/30 bg-[#4a1228]/20 px-6 py-3 text-sm font-light tracking-wide text-[#fff4f1] backdrop-blur-md transition-all duration-500 hover:border-[#d97891]/60 hover:bg-[#4a1228]/40"
           >
             <span>Begin our story</span>
 
